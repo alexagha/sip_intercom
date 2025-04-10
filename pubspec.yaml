@@ -1,0 +1,20 @@
+name: sip_intercom_app
+description: A simple SIP intercom app for FreePBX and 2N Verso
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.3.0
+  flutter_vlc_player: ^7.0.0
+  flutter_pjsip: ^0.0.2-dev.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

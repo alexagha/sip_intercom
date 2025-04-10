@@ -1,0 +1,39 @@
+# flutter_pjsip Plugin Evaluation Plan
+
+## Plugin
+We will begin with:
+https://pub.dev/packages/flutter_pjsip
+
+## Goals
+- Use it for SIP registration and call handling in the Flutter app.
+- Ensure functionality works cross-platform (Android now, iOS later).
+- Evaluate for:
+  - Incoming call detection
+  - Call answer/hangup
+  - Audio routing and call quality
+
+## Integration Steps
+
+1. Add dependency to pubspec.yaml:
+   flutter_pjsip: ^latest_version
+
+2. Run:
+   flutter pub get
+
+3. For Android:
+   - Ensure ProGuard rules are adjusted
+   - Add required permissions to AndroidManifest.xml
+
+4. For iOS:
+   - Add required iOS frameworks
+   - Ensure microphone permission is requested in Info.plist
+
+5. In Dart:
+   - Initialize `FlutterPjsip.instance.init()`
+   - Register with `registerAccount()`
+   - Use listeners for incoming call
+
+## Abstraction
+We will wrap plugin calls in a Dart service class (`sip_service.dart`)
+so that it can be swapped out with native PJSIP integration later
+if required.

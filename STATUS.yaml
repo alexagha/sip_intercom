@@ -1,0 +1,120 @@
+# Machine-readable project status for sip_intercom.
+# Required by C:\_Dev\_Vault\STANDARDS\NON_NEGOTIABLES.md.
+# Canonical layout: C:\_Dev\_Vault\STANDARDS\REPO_LAYOUT.md.
+
+version: 2
+
+project_type: flutter_mobile_app
+project_name: sip_intercom
+repo_slug: sip_intercom
+
+# Project tier per C:\_Dev\_Vault\STANDARDS\PROJECT_TIERS.md
+tier: T3
+tier_rationale: >-
+  sip_intercom is a customer-installed Flutter mobile app intended to be
+  shipped as a paid product to external customers (per Alex direction
+  2026-04-24, recorded in PROJECT_TIERS.md). The decisive T3 trigger is
+  question A — the app holds and submits SIP credentials (username +
+  password) to register against a customer-operated PBX, so credentials
+  are handled on behalf of the user/customer regardless of where they
+  are stored. Voice and call-metadata personal data (latent GDPR
+  surface) and plausible enterprise procurement / SOC-2-style review
+  demand from real-estate / facilities buyers reinforce the call. The
+  customer-installed distribution model satisfies the T3 tenant-isolation
+  requirement (each customer runs the app on their own devices against
+  their own PBX); T3 obligations therefore concentrate on credentials
+  handling, SBOM/dependency posture, audit logging, incident runbook,
+  and data-export/deletion contract.
+tier_declared_on: "2026-04-24"
+tier_declared_by: claude-code-classification-session
+tier_confirmed_at: "2026-04-25"
+tier_confirmed_by: alex@macrohat.co.uk
+tier_upgrade_triggers:
+  - "first external paying customer"
+  - "first regulated data stored"
+  - "first money-movement code path"
+  - "first credential handled on behalf of a customer"
+  - "first customer security questionnaire received"
+  - "call recording or call-log persistence feature added (fires GDPR-C fully)"
+  - "Macrohat-hosted backend component added (relay / provisioning portal / push bridge holding SIP credentials server-side) — reopens STRATEGIC_DECISIONS_WATCHLIST hosted-product entry"
+  - "integration with door-unlock / physical-access control (safety-adjacent)"
+  - "credential storage moves beyond the device (server-provisioned credentials)"
+
+# Git / hosting
+gitlab_namespace: ""
+gitlab_namespace_id: ""
+gitlab_project_id: ""
+git_default_branch: main
+# Current origin is GitHub (https://github.com/alexagha/sip_intercom.git).
+# Migration to GitLab is a separate decision tracked in internal/CHANGELOG.md.
+git_remote_current: github
+git_remote_target: gitlab  # pending migration
+
+# Shippable artefact folder. For a Flutter app the build pipeline output
+# (APK / AAB / IPA) is what reaches customers; the source of truth for the
+# artefact is the project root excluding internal/, governance, and CI files.
+# Treat the existing Flutter project structure (lib/, android/, ios/, etc.)
+# as the artefact source until the layout is reorganised under
+# OPERATIONS/ADOPT_REPO_LAYOUT.md.
+shippable_artefact_folder: "."  # Flutter project root; pending REPO_LAYOUT migration
+
+# Authoritative artefacts
+prd: internal/PRD.md
+tdd: internal/TDD.md
+
+# Deployment target — N/A for the app itself (customer-installed).
+# Distribution channel TBD (Play Store / App Store / sideload / MDM).
+deployment:
+  target: customer_devices
+  mode: customer_installed
+  stack_name: ""
+  bind_mount_base: ""
+  dev_url: ""
+  distribution_channel_pending: true
+
+# Review state (per Vault NON_NEGOTIABLES + T3)
+reviews:
+  reviewers_required: 5
+  passing_threshold: "9/10"
+  reviews_dir: internal/reviews/
+  latest_external_review: null
+  convergence_last_run: ""
+  convergence_status: not_started
+review:
+  proceed_score_threshold: 9
+  prd_tdd_automated_reviewers: 3
+  code_automated_reviewers: 5
+  prd_tdd_external_reviewers_required:
+    - "named external security reviewer (T3 requirement)"
+  code_external_reviewers_required:
+    - "external penetration test before GA (T3 requirement)"
+
+# Version (bumped on release; keep in sync with internal/CHANGELOG.md and pubspec.yaml)
+version_app: "0.1.0+1"
+
+# Test state
+tests:
+  framework: flutter_test
+  last_full_run: ""
+  last_full_run_result: not_run
+  total: 0
+  passing: 0
+  failing: 0
+
+# Licensing
+license_pending: true  # No canonical Macrohat LICENSE template found in Vault TEMPLATES/.
+                       # Repo carries placeholder LICENSE pending Alex decision
+                       # (proprietary / BSL / commercial-app license).
+
+# Secrets and env
+secret_keys_required: []
+env_example: .env.example
+
+# Notes
+notes: >-
+  Tier T3 confirmed by alex@macrohat.co.uk on 2026-04-25. Minimum REPO_LAYOUT
+  adoption applied in the same change: STATUS.yaml, TIER_GAP_ANALYSIS.md,
+  internal/ skeleton, LICENSE placeholder, .env.example. Full REPO_LAYOUT
+  migration (Flutter project layout vs <shippable>/ subfolder convention)
+  and PRD/TDD population are tracked separately. GitHub→GitLab origin
+  migration is pending an explicit Alex go/no-go decision.

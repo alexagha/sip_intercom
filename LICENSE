@@ -1,0 +1,15 @@
+Copyright (c) 2026 Macrohat Ltd. All rights reserved.
+
+THIS LICENSE IS A PLACEHOLDER.
+
+The licensing terms for sip_intercom have not yet been chosen. As a
+paid customer-installed product, this repository defaults to "All
+Rights Reserved / Proprietary" pending an explicit license selection
+(e.g. proprietary commercial-app license, BSL with delayed open, or
+other) by Macrohat Ltd.
+
+Until a final license is committed, no rights are granted to copy,
+modify, redistribute, or use this software except as expressly
+authorised in writing by Macrohat Ltd.
+
+Tracked: STATUS.yaml::license_pending = true.
